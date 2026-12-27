@@ -1,8 +1,8 @@
 /* ---------- Colors & basics (edit these to restyle the whole site) ---------- */
 :root {
-  --bg: #457147;
+  --bg: #000000;
   --panel: #444444;
-  --text: #f2f2f2;
+  --text: #71d275;
   --muted: #bdbdbd;
   --line: #f2f2f2;
   --max-width: 1000px;
