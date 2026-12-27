@@ -1,1 +1,192 @@
+/* ---------- Colors & basics (edit these to restyle the whole site) ---------- */
+:root {
+  --bg: #2f2f2f;
+  --panel: #444444;
+  --text: #f2f2f2;
+  --muted: #bdbdbd;
+  --line: #f2f2f2;
+  --max-width: 1000px;
+}
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 5rem;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Header: face left, text right ---------- */
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--panel);
+  border: 2px solid var(--line);
+}
+
+.intro-text h1 {
+  font-size: 2.25rem;
+  letter-spacing: 0.02em;
+}
+
+.tagline {
+  margin: 0.5rem 0 0;
+  font-size: 1.35rem;
+}
+
+.subtitle {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+.links a {
+  text-underline-offset: 4px;
+}
+
+/* ---------- About ---------- */
+.about {
+  margin-top: 2.5rem;
+  padding: 1rem 1.5rem;
+  background: var(--panel);
+  border: 2px solid var(--line);
+}
+
+.about p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.about p + p {
+  margin-top: 0.75rem;
+}
+
+/* ---------- Projects: 3 columns, as many rows as you need ---------- */
+.projects {
+  margin-top: 1.5rem;
+}
+
+.projects h2 {
+  text-align: center;
+  font-size: 1.6rem;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem 2rem;
+  margin-top: 2rem;
+}
+
+.project a {
+  display: block;
+  text-decoration: none;
+}
+
+.project img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--panel);
+  border: 2px solid var(--line);
+}
+
+.project h3 {
+  margin-top: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.project a:hover h3,
+.project a:focus-visible h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.project .date {
+  margin: 0.25rem 0 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 800px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .intro {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .links {
+    justify-content: center;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
